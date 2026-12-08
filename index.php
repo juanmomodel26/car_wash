@@ -2,8 +2,10 @@
 
 <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/jpeg" href="img/accueil/affronte_les_arbres.jpg">
     <title>car wash</title>
     <link href="style.css" rel="stylesheet">
+
 </head>
 
 <body>
@@ -19,8 +21,54 @@
             </div>
         </nav>
     </header>
+
+    <section class="parallax_carwash">
+        <div class="content">
+            <h1>CAR WASH</h1>
+            <p>mama la bagnole eh brille</p>
+        </div>
+    </section>
+
+    <h1>NOS OFFRES</h1>
+
+    <div class="container">
+        <div class="produit">
+            <div class="img">
+                <h2>Nos produits</h2>
+                <a href="#produits"><img src="img/prestations/exterieur.png"></a>
+                <div class="text">
+                    <a href="#produits">Regardez nos offres</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bundle">
+            <div class="img">
+                <h2>Nos bundles</h2>
+                <a href="#coffrets"><img src="img/prestations/image.png"></a>
+                <div class="text">
+                    <a href="#produits">Regardez nos offres</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="prestation">
+            <div class="img">
+                <h2>Nos prestations</h2>
+                <a href="#prestations"><img src="img/prestations/lavage_interieur.png"></a>
+                <div class="text">
+                    <a href="#produits">Regardez nos offres</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
     <!-- ////////////////////////////////////////////////////////////////////////// tableau Produits ////////////////////////////////////////////////////////////////////////// -->
+
     <h2 id="produits">Produits</h2>
+    <hr>
+
     <?php
     $bdd = new PDO('mysql:host=localhost;dbname=projet_lavage;charset=utf8', 'root', 'caribou');
     $stmt = $bdd->prepare("select * from produits;");
@@ -28,34 +76,36 @@
     $stmt->execute();
     $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
     ?>
-    <table>
-        <thead>
-            <tr>
-                <th>nom</th>
-                <th>categorie</th>
-                <th>caracteristiques</th>
-                <th>prix unitée</th>
-                <th>informations supplémentaires</th>
 
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($result as $ligne) { ?>
-                <tr>
+    <div class="container">
+        <?php foreach ($result as $ligne) { ?>
 
-                    <td><?= $ligne['nom'] ?></td>
-                    <td><?= $ligne['categorie'] ?></td>
-                    <td><?= $ligne['caracteristiques'] ?></td>
-                    <td><?= $ligne['prix'] ?></td>
-                    <td><?= $ligne['description_devis'] ?></td>
-                </tr>
-            <?php } ?>
-        </tbody>
-    </table>
+            <div class="carteproduit">
+                <div class="img">
+                    <h2><?= $ligne['nom'] ?></h2>
+                    <img src="<?= ($ligne['img'] ?? 'img/prestations/exterieur.png') ?>">
+                </div>
+                <br>
+                <p><?= $ligne['categorie'] ?></p>
+                <hr>
+                <p><?= $ligne['caracteristiques'] ?></p>
+                <hr>
+                <p><?= $ligne['prix'] ?> €</p>
+                <hr>
+                <p><?= $ligne['description_devis'] ?></p>
+                <hr>
+
+            </div>
+
+        <?php } ?>
+    </div>
+
+
 
     <!-- ////////////////////////////////////////////////////////////////////////// tableau coffrets ////////////////////////////////////////////////////////////////////////// -->
 
-    <h2>Coffrets</h2>
+    <h2 id="coffrets">Coffrets</h2>
+    <hr>
 
     <?php
     $bdd = new PDO('mysql:host=localhost;dbname=projet_lavage;charset=utf8', 'root', 'caribou');
@@ -70,33 +120,31 @@
         $coffrets[$id]['composants'][] = $ligne['composant'];
     }
     ?>
-    <table>
-        <thead>
-            <tr>
-                <th>nom</th>
-                <th>Composition</th>
 
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($coffrets as $coffret) { ?>
-                <tr>
-                    <td><?= $coffret['nom'] ?></td>
-                    <td>
-                        <ul>
-                            <?php foreach ($coffret['composants'] as $composant) { ?>
-                                <li><?= $composant ?></li>
-                            <?php } ?>
-                        </ul>
-                    </td>
-                </tr>
-            <?php } ?>
-        </tbody>
-    </table>
+    <div class="container">
+        <?php foreach ($coffrets as $coffret) { ?>
+            <div class="carteproduit">
+                <div class="img">
+                    <h2><?= $coffret['nom'] ?></h2>
+                    <img src="<?= ($ligne['img'] ?? 'img/prestations/exterieur.png') ?>">
+                </div>
+                <br>
+                <p>
+                    <?php foreach ($coffret['composants'] as $composant) { ?>
+                        <li><?= $composant ?>
+                            <hr>
+                        </li>
+                    <?php } ?>
+                </p>
+            </div>
+
+        <?php } ?>
+    </div>
 
     <!-- ////////////////////////////////////////////////////////////////////////// tableau prestations ////////////////////////////////////////////////////////////////////////// -->
 
     <h2 id="prestations">Prestations</h2>
+    <hr>
     <?php
     $bdd = new PDO('mysql:host=localhost;dbname=projet_lavage;charset=utf8', 'root', 'caribou');
     $stmt = $bdd->prepare("select * from prestations;");
@@ -104,30 +152,31 @@
     $stmt->execute();
     $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
     ?>
-    <table>
-        <thead>
-            <tr>
-                <th>nom</th>
-                <th>caracteristiques</th>
-                <th>detail service</th>
 
-                <th>prix unitée</th>
-                <th>informations supplémentaires</th>
 
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($result as $ligne) { ?>
-                <tr>
-                    <td><?= $ligne['nom'] ?></td>
-                    <td><?= $ligne['caracteristiques'] ?></td>
-                    <td><?= $ligne['detail_service'] ?></td>
-                    <td><?= $ligne['prix'] ?></td>
-                    <td><?= $ligne['description_devis'] ?></td>
-                </tr>
-            <?php } ?>
-        </tbody>
-    </table>
+    <div class="container">
+        <?php foreach ($result as $ligne) { ?>
+
+            <div class="carteproduit">
+                <div class="img">
+                    <h2><?= $ligne['nom'] ?></h2>
+                    <img src="<?= ($ligne['img'] ?? 'img/accueil/affronte_les_arbres.jpg') ?>">
+                </div>
+                <p>
+                    <br><?= $ligne['detail_service'] ?>
+                </p>
+                <hr>
+                <?= $ligne['caracteristiques'] ?></p>
+                <hr>
+                <?= $ligne['prix'] ?> €</p>
+                <hr>
+                <?= $ligne['description_devis'] ?></p>
+                <hr>
+                </p>
+            </div>
+
+        <?php } ?>
+    </div>
 </body>
 
 </html>

@@ -1,9 +1,12 @@
 /*////////////////////////////////////////////////////////////// NAVBAR /////////////////////////////////////////////////////////////////////////*/
 
 .navbar {
-    overflow: hidden;
+    /* overflow: hidden; */
     background-color: #c90d0d;
     font-family: Arial;
+    position: fixed;
+    z-index: 1000;
+    width: 99%;
 }
 
 .navbar a {
@@ -13,13 +16,14 @@
     text-align: center;
     padding: 14px 16px;
     text-decoration: none;
+    display: block;
 }
 
 .dropdown {
     float: left;
-    overflow: hidden;
+    /* overflow: hidden; */
     color: #FFFFFF;
-    ;
+    position: relative;
 }
 
 .dropdown .dropbutton {
@@ -27,7 +31,6 @@
     border: none;
     outline: none;
     color: #FFFFFF;
-    ;
     padding: 14px 16px;
     background-color: inherit;
     font-family: inherit;
@@ -44,7 +47,6 @@
     position: absolute;
     background-color: #101329;
     color: #FFFFFF;
-    ;
     min-width: 160px;
     box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
     z-index: 1;
@@ -53,7 +55,6 @@
 .dropdown-content a {
     float: none;
     color: #FFFFFF;
-    ;
     padding: 12px 16px;
     text-decoration: none;
     display: block;
@@ -68,6 +69,122 @@
 .dropdown:hover .dropdown-content {
     display: block;
 }
+
+.parallax_carwash {
+    height: 100%;
+    background: url("img/accueil/watu_style.jpg");
+    background-attachment: fixed;
+    background-repeat: none;
+    position: relative;
+    background-size: 110%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .content {
+        width: 20%;
+        height: 15%;
+        color: #ffffff;
+        text-align: center;
+        border-radius: 5%;
+        backdrop-filter: blur(15px);
+        font-family: 'Montserrat', 'Arial Black', sans-serif;
+        font-weight: 700;
+        font-size: larger;
+    }
+}
+
+/*////////////////////////////////////////////////////////////CARD ACCUEIL/////////////////////////////////////////////////////////////*/
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+
+    .produit,
+    .bundle,
+    .prestation,
+    .carteproduit {
+        flex: 0 0 275px;
+        overflow: hidden;
+        height: auto;
+        text-align: center;
+        margin: 2%;
+        margin-left: 5%;
+
+        padding: 2rem;
+        background-color: #B30000;
+        border-radius: 2rem;
+        color: white;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        .img {
+            zoom: 50%;
+            width: inherit;
+            text-align: center;
+
+            .text {
+                margin-top: 2%;
+                transition: transform 0.3s ease;
+
+                a {
+                    text-decoration: none;
+                    color: white;
+                    width: 100%;
+                    font-size: 25;
+                }
+            }
+
+            .text:hover {
+                transform: rotate(-3deg);
+            }
+
+            img {
+                width: 100%;
+                aspect-ratio: 2 / 3;
+                object-fit: cover;
+
+            }
+        }
+
+        p {
+            text-decoration: none;
+            color: white;
+            font-size: 14;
+            overflow-wrap: break-word;
+            margin: 0 auto;
+        }
+
+        hr {
+            border: none;
+            height: 2;
+            background-color: #101329
+        }
+    }
+}
+
+
+body {
+    background-color: #111111;
+    color: #f5f5f5;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+
+    h1,
+    h2 {
+        font-family: 'Montserrat', 'Arial Black', sans-serif;
+        font-weight: 700;
+        margin-left: 2%;
+        margin-top: 5%;
+    }
+
+    .test {
+        padding-top: 5%;
+    }
+}
+
+
 
 
 
@@ -88,29 +205,26 @@ table {
         border: solid;
         border-width: 2px;
         border-color: #c90d0d;
-
     }
 
     td {
         border: solid;
         border-width: 2px;
         border-color: #c90d0d;
-        min-width: 70px;
+        min-width: 85px;
         padding: 15px;
         overflow: hidden;
 
     }
+
+    ul {
+        list-style: none;
+    }
 }
 
-body {
-    background-color: #111111;
-    color: #f5f5f5;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-
-    h1,
-    h2 {
-        font-family: 'Montserrat', 'Arial Black', sans-serif;
-        font-weight: 700;
-        margin-left: 2%;
-    }
+hr {
+    height: 3;
+    background-color: white;
+    width: 100%;
+    border: none;
 }

@@ -13,17 +13,41 @@
         </nav>
     </header>
 
-    <form method="POST">
-        <input type="text" name="nom" placeholder="nom">
-        <input type="text" name="prenom" placeholder="prenom">
-        <input type="text" name="adresse" placeholder="adresse">
-        <input type="text" name="tel" placeholder="Télephone">
-        <input type="email" name="email" placeholder="email">
-        <label for="prestation">Choisissez une prestation :</label>
-        <select name="prestation" id="prestation" required>
-            <option value="1">Produit</option>
-            <option value="2">Prestation</option>
-        </select>
-    </form>
+    <form class="test" method="POST">
 
+        <input type="text" placeholder="Nom" name="nom">
+        <input type="text" placeholder="Prenom" name="prenom">
+        <input type="email" placeholder="Email" name="email">
+        <input type="text" placeholder="telephone" name="tel">
+
+
+
+        <?php
+        $bdd = new PDO('mysql:host=localhost;dbname=projet_lavage;charset=utf8', 'root', 'caribou');
+        $stmt = $bdd->prepare("select * from produits;");
+
+        $stmt->execute();
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        ?>
+        <select name="produit[]" class="selectproduit">
+            <option value="" selected disabled hidden> -- Choisir un produit --</option>
+            <?php foreach ($result as $ligne) { ?>
+                <option value=<?= $ligne['nom'] ?>>
+                    <?= $ligne['nom'] ?>
+                </option><?php } ?>
+
+
+        </select>
+        
+        
+        <input type="text" placeholder="marque voiture" name="watu">
+        <input type="text" placeholder="imatriculation" name="imat">
+
+
+
+
+    </form>
 </body>
+
+</html>

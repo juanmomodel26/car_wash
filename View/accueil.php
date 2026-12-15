@@ -10,17 +10,18 @@
     <meta charset="utf-8">
     <link rel="icon" type="image/jpeg" href="img/accueil/affronte_les_arbres.jpg">
     <title>car wash</title>
-    <link href="style.css" rel="stylesheet">
+    <link href="../style.css" rel="stylesheet">
 </head>
 
 <body>
     <header>
         <nav class="navbar">
-            <a href="View/gen_devis.php">Réaliser mon devis</a>
+            <a href="devis.php">Réaliser mon devis</a>
             <div class="dropdown">
                 <button class="dropbutton">Services</button>
                 <div class="dropdown-content">
                     <a href="#produits">produits</a>
+                    <a href="#coffrets">Coffrets</a>
                     <a href="#prestations">prestations</a>
                 </div>
             </div>
@@ -40,7 +41,7 @@
         <div class="produit">
             <div class="img">
                 <h2>Nos produits</h2>
-                <a href="#produits"><img src="img/prestations/exterieur.png"></a>
+                <a href="#produits"><img src="../img/prestations/exterieur.png"></a>
                 <div class="text">
                     <a href="#produits">Regardez nos offres</a>
                 </div>
@@ -50,7 +51,7 @@
         <div class="bundle">
             <div class="img">
                 <h2>Nos bundles</h2>
-                <a href="#coffrets"><img src="img/prestations/image.png"></a>
+                <a href="#coffrets"><img src="../img/prestations/image.png"></a>
                 <div class="text">
                     <a href="#coffrets">Regardez nos offres</a>
                 </div>
@@ -60,7 +61,7 @@
         <div class="prestation">
             <div class="img">
                 <h2>Nos prestations</h2>
-                <a href="#prestations"><img src="img/prestations/lavage_interieur.png"></a>
+                <a href="#prestations"><img src="../img/prestations/lavage_interieur.png"></a>
                 <div class="text">
                     <a href="#prestations">Regardez nos offres</a>
                 </div>
@@ -78,7 +79,7 @@
             <div class="carteproduit">
                 <div class="img">
                     <h2><?= e($produit['nom']) ?></h2>
-                    <img src="<?= e($produit['img'] ?? 'img/prestations/exterieur.png') ?>">
+                    <img src="<?= e($produit['img'] ?? '../img/prestations/exterieur.png') ?>">
                 </div>
                 <br>
                 <p><?= e($produit['categorie']) ?></p>
@@ -103,7 +104,7 @@
             <div class="carteproduit">
                 <div class="img">
                     <h2><?= e($coffret['nom']) ?></h2>
-                    <img src="<?= e($coffret['img'] ?? 'img/prestations/exterieur.png') ?>">
+                    <img src="<?= e($coffret['img'] ?? '../img/prestations/exterieur.png') ?>">
                 </div>
                 <br>
                 <ul>
@@ -128,7 +129,7 @@
             <div class="carteproduit">
                 <div class="img">
                     <h2><?= e($prestation['nom']) ?></h2>
-                    <img src="<?= e($prestation['img'] ?? 'img/accueil/affronte_les_arbres.jpg') ?>">
+                    <img src="<?= e($prestation['img'] ?? '../img/accueil/affronte_les_arbres.jpg') ?>">
                 </div>
                 <p><br><?= e($prestation['detail_service']) ?></p>
                 <hr>

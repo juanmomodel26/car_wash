@@ -21,7 +21,6 @@
         <input type="text" placeholder="telephone" name="tel">
 
 
-
         <?php
         $bdd = new PDO('mysql:host=localhost;dbname=projet_lavage;charset=utf8', 'root', 'caribou');
         $stmt = $bdd->prepare("select * from produits;");
@@ -31,13 +30,13 @@
 
         ?>
         <select name="produit[]" class="selectproduit">
-            <option value="" selected disabled hidden> -- Choisir un produit --</option>
-            <?php foreach ($result as $ligne) { ?>
+            <option value="" selected disabled hidden>Choisir un produit</option>
+            <?php foreach ($result as $ligne) 
+            { ?>
                 <option value=<?= $ligne['nom'] ?>>
                     <?= $ligne['nom'] ?>
-                </option><?php } ?>
-
-
+                </option><?php 
+            } ?>
         </select>
         
         

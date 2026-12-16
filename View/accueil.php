@@ -16,7 +16,7 @@
 <body>
     <header>
         <nav class="navbar">
-            <a href="devis.php">Réaliser mon devis</a>
+            <a href="View/devis.php">Réaliser mon devis</a>
             <div class="dropdown">
                 <button class="dropbutton">Services</button>
                 <div class="dropdown-content">

@@ -59,7 +59,7 @@ $dateDevis   = date('d/m/Y');
 
     <header>
         <nav class="navbar">
-            <a href="accueil.php">Retourner a l'accueil</a>
+            <a href="../index.php">Retourner a l'accueil</a>
         </nav>
     </header>
 
